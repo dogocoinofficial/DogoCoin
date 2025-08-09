@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acheter DogoCoin - La crypto solidaire pour les chiens</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary: #FF9F43;
+            --secondary: #3498DB;
+            --accent: #F1C40F;
+            --dark: #121212;
+            --light: #ECF0F1;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        .logo {
+            height: 150px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px rgba(255, 159, 67, 0.5));
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 8px rgba(255, 159, 67, 0.4);
+        }
+        
+        .tagline {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .step {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 0 20px rgba(255, 159, 67, 0.1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+            backdrop-filter: blur(5px);
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(255, 159, 67, 0.2);
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            position: absolute;
+            left: -18px;
+            top: 20px;
+            box-shadow: 0 0 10px rgba(255, 159, 67, 0.5);
+        }
+        
+        .step-content {
+            margin-left: 30px;
+        }
+        
+        .step h3 {
+            color: var(--light);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step p {
+            margin: 0;
+            color: #AAA;
+        }
+        
+        .step a {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .step a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        
+        .cta-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: black;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 159, 67, 0.4);
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 159, 67, 0.6);
+        }
+        
+        .social-button {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .social-button:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        
+        .contract-box {
+            background: rgba(20, 20, 20, 0.8);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            word-break: break-all;
+            font-family: monospace;
+            border: 1px dashed var(--primary);
+            color: var(--accent);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .contract-box:hover {
+            background: rgba(30, 30, 30, 0.9);
+        }
+        
+        .pump-link {
+            background: #FF5722;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 1rem 0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 87, 34, 0.4);
+        }
+        
+        .pump-link:hover {
+            background: #E64A19;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.6);
+        }
+        
+        .dog-paw {
+            position: absolute;
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .paw-1 {
+            top: 10%;
+            left: 5%;
+            transform: rotate(20deg);
+        }
+        
+        .paw-2 {
+            bottom: 15%;
+            right: 8%;
+            transform: rotate(-15deg);
+        }
+        
+        footer {
+            margin-top: 3rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .step {
+                padding: 1.2rem;
+            }
+            
+            .logo {
+                height: 120px;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <!-- Logo DogoCoin -->
+            <img src="https://i.imgur.com/U07LNSp.png" alt="DogoCoin Logo" class="logo">
+            <h1>Acheter DogoCoin</h1>
+            <p class="tagline">La crypto qui fait wouf ! En 1 minute chrono 🚀</p>
+        </header>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Préparez votre wallet</h3>
+                    <p>Installez <a href="https://phantom.app/" target="_blank">Phantom</a> (mobile/extension) et achetez du SOL si vous n'en avez pas.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Cliquez pour acheter</h3>
+                    <p>Utilisez le bouton orange ci-dessous pour accéder directement à la page d'achat sur pump.fun</p>
+                    <a href="https://pump.fun/coin/8hL3N77dWEHCAjRkP84fcDbPsFtaAi8wbGuKRZ9Rpump" class="pump-link">🛒 ACHETER SUR PUMP.FUN</a>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Adresse du contrat</h3>
+                    <p>Pour ajouter manuellement $DOGO à votre wallet :</p>
+                    <div class="contract-box" onclick="navigator.clipboard.writeText('8hL3N77dWEHCAjRkP84fcDbPsFtaAi8wbGuKRZ9Rpump')">
+                        8hL3N77dWEHCAjRkP84fcDbPsFtaAi8wbGuKRZ9Rpump
+                        <div style="font-size:0.8rem; margin-top:0.5rem; color:var(--primary)">(Cliquez pour copier)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-container">
+            <a href="https://t.me/+pooLyNpwnhQwYzg0" class="cta-button">Rejoindre la Meute 🐾</a>
+            <a href="https://x.com/DogoCoin38" class="social-button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                Suivez-nous
+            </a>
+        </div>
+        
+        <footer>
+            <p>DogoCoin - Un projet par des amoureux des chiens, pour les chiens 🦴<br>
+            <small>Investissement responsable - 1€ = 1 sourire de toutou</small></p>
+        </footer>
+        
+        <!-- Éléments décoratifs -->
+        <svg class="dog-paw paw-1" width="80" height="80" viewBox="0 0 24 24" fill="var(--primary)">
+            <path d="M12 2C8 2 4 6 4 10c0 6 8 12 8 12s8-6 8-12c0-4-4-8-8-8z"/>
+        </svg>
+        
+        <svg class="dog-paw paw-2" width="100" height="100" viewBox="0 0 24 24" fill="var(--secondary)">
+            <path d="M12 2C8 2 4 6 4 10c0 6 8 12 8 12s8-6 8-12c0-4-4-8-8-8z"/>
+        </svg>
+    </div>
+
+    <script>
+        // Animation pour le contrat cliquable
+        const contractBox = document.querySelector('.contract-box');
+        if(contractBox) {
+            contractBox.addEventListener('click', function() {
+                const originalText = this.innerText;
+                this.innerHTML = '<div style="color:var(--accent)">Contrat copié ! ✔</div>';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
